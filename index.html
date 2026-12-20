@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rasai Design — Design team in Dubai</title>
+<meta name="description" content="Rasai Design is a design team in Dubai for websites, apps, Instagram content and print, in Arabic and English.">
+<link rel="icon" href="assets/fr-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Colours come straight from the fR logo. */
+  :root {
+    --wine: #6c1a1d;
+    --wine-deep: #4f1215;
+    --taupe: #8f6964;
+    --paper: #f7f2f0;      /* page: a rose-tinted white */
+    --card: #fffcfb;
+    --ink: #2b1d1c;
+    --muted: #7a6663;
+    --line: #e7dcd8;
+    --serif: "Cormorant", Georgia, serif;
+    --sans: "Hanken Grotesk", system-ui, sans-serif;
+    --panel-w: clamp(330px, 29vw, 430px);
+    --gap: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img, video { display: block; }
+  :focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; border-radius: 4px; }
+  [hidden] { display: none !important; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .layout { display: grid; grid-template-columns: var(--panel-w) 1fr; gap: var(--gap); padding: var(--gap); }
+
+  /* ---------- Left panel ---------- */
+  .panel {
+    position: sticky; top: var(--gap); height: calc(100vh - 2 * var(--gap));
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+  }
+  .panel-inner { height: 100%; overflow-y: auto; scrollbar-width: none; padding: 30px 30px 26px; display: flex; flex-direction: column; }
+  .panel-inner::-webkit-scrollbar { display: none; }
+
+  .brand { display: block; text-decoration: none; }
+  .brand img { width: 100%; max-width: 168px; height: auto; }
+  .brand span { display: block; margin: 8px 0 0 calc(min(168px, 100%) * .5); font-size: 11.5px; letter-spacing: .26em; color: var(--taupe); }
+
+  .nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 30px 0 0; font-size: 15px; }
+  .nav a { text-decoration: none; color: var(--muted); padding-bottom: 3px; border-bottom: 1px solid transparent; }
+  .nav a:hover, .nav a[aria-current="true"] { color: var(--wine); border-bottom-color: var(--wine); }
+
+  .intro { margin-top: auto; padding-top: 40px; }
+  .status { display: inline-flex; align-items: center; gap: 9px; font-size: 13.5px; color: var(--wine); margin: 0 0 20px; padding: 6px 13px 6px 11px; border-radius: 999px; background: rgba(108,26,29,.06); }
+  .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--wine); box-shadow: 0 0 0 4px rgba(108,26,29,.12); }
+  .pitch { font-family: var(--serif); font-weight: 500; font-size: clamp(36px, 3.2vw, 50px); line-height: 1.02; letter-spacing: -0.015em; color: var(--wine); margin: 0 0 18px; text-wrap: balance; }
+  .lede { margin: 0 0 14px; color: var(--ink); font-size: 16px; line-height: 1.55; max-width: 38ch; text-wrap: pretty; }
+  .langs { margin: 0 0 24px; color: var(--muted); font-size: 14px; }
+  .langs span { font-size: 15px; color: var(--taupe); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--wine); color: #fff; text-decoration: none; font-weight: 500; font-size: 15px;
+    padding: 12px 22px; border-radius: 999px; border: 1px solid var(--wine); cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .btn:hover { background: var(--wine-deep); }
+  .btn:active { transform: scale(.97); }
+  .btn.ghost { background: transparent; color: inherit; border-color: currentColor; }
+  .btn.ghost:hover { background: rgba(255,255,255,.12); }
+  .btn.light { background: #fff; color: var(--wine); border-color: #fff; }
+  .btn.light:hover { background: var(--paper); }
+  .btn.quiet { background: transparent; color: var(--wine); border-color: var(--line); }
+  .btn.quiet:hover { background: var(--paper); border-color: var(--wine); }
+  .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .contact { margin: 26px 0 0; padding-top: 18px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr; gap: 14px; font-size: 14.5px; }
+  .contact dt { color: var(--muted); font-size: 13px; }
+  .contact dd { margin: 0; }
+  .contact dd a { text-decoration: none; border-bottom: 1px solid var(--line); }
+  .contact dd a:hover { border-bottom-color: var(--wine); color: var(--wine); }
+  .contact .right { text-align: right; }
+  .contact .full { grid-column: 1 / -1; }
+
+  /* ---------- Work grid, grouped by category ---------- */
+  .cat + .cat { margin-top: 64px; }
+  .cat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; padding: 6px 4px 18px; }
+  .cat-head h2 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 2.8vw, 42px); line-height: 1; letter-spacing: -0.01em; color: var(--wine); }
+  .cat-head p { margin: 0; color: var(--muted); font-size: 15px; }
+  main { min-width: 0; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap); }
+  .work {
+    position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: pointer; text-align: left; font: inherit; color: #fff;
+    background: #eadfdb; border-radius: 18px; overflow: hidden;
+  }
+  .work.wide { grid-column: span 2; aspect-ratio: 16 / 9; }
+  .work.tall { aspect-ratio: 4 / 5; }
+  .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .cols-3 .work .title { font-size: 24px; } .cols-3 .work .kind { font-size: 13.5px; }
+  /* Websites, apps and print: the piece sits in a soft frame, with its caption underneath. */
+  .work.framed { aspect-ratio: auto; background: var(--card); border: 1px solid var(--line); padding: 10px; color: var(--ink); display: flex; flex-direction: column; }
+  .framed.wide { grid-column: span 2; }
+  .shot { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 11px; overflow: hidden; background: #f1e8e5; }
+  .framed.wide .shot { aspect-ratio: 16 / 9; }
+  .framed.print .shot { aspect-ratio: 4 / 3; }
+  .shot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  /* A long page pans down slowly on hover, like scrolling the site. */
+  .shot.page > img { transition: object-position 7s cubic-bezier(.45,.05,.4,1); }
+  .work:hover .shot.page > img, .work:focus-visible .shot.page > img { object-position: 50% 100%; transition-duration: var(--pan, 9s); }
+  .shot.flat > img { object-position: 50% 50%; }
+  .framed.print.wide .shot { aspect-ratio: 8 / 3; }
+  /* EZ Card: background, back card and front card as layers, so the cards ease apart on hover. */
+  .shot.layers { background-size: cover; background-position: center; }
+  .shot.layers > img { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .work:hover .shot.layers > img:first-child { transform: translate(-8px, 7px); }
+  .work:hover .shot.layers > img:last-child { transform: translate(8px, -7px); }
+  /* Two photos of one piece, side by side. */
+  .shot.pair > img { inset: 0 auto 0 0; width: 50%; object-position: 50% 50%; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .shot.pair > img + img { left: 50%; }
+  .work:hover .shot.pair > img { transform: scale(1.025); }
+  /* Brochure: two flat sheets, the outside laid over the inside. */
+  .shot.sheets > img { position: absolute; inset: auto; width: 58%; height: auto; border-radius: 2px; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  /* The sheet underneath sits back a little; the top sheet has a paper edge and casts a shadow onto it. */
+  .sheets img:first-child { left: 7%; top: 9%; filter: brightness(.95) saturate(.92); box-shadow: 0 1px 2px rgba(30,40,70,.14), 0 18px 32px -16px rgba(30,40,70,.35); }
+  .sheets img:last-child { right: 7%; bottom: 9%; box-shadow: 0 0 0 1.5px #fff, -16px -10px 30px -8px rgba(25,35,70,.38), 0 26px 40px -14px rgba(25,35,70,.42), 0 2px 4px rgba(25,35,70,.2); }
+  .work:hover .sheets img:first-child { transform: translate(-6px,-6px); }
+  .work:hover .sheets img:last-child { transform: translate(6px,6px); }
+  .cap { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 10px 8px; }
+  .cap .title { font-size: 26px; }
+  .framed .open { background: rgba(108,26,29,.07); color: var(--wine); margin-top: 2px; }
+  .work > video, .work > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .work:hover > video, .work:hover > img { transform: scale(1.02); }
+  .work .meta {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 56px 20px 18px;
+    background: linear-gradient(180deg, transparent, rgba(30,12,12,.7));
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+  }
+  /* Light covers with their own text get a solid caption so the two never collide. */
+  .work.lightcover .meta { background: rgba(43,22,22,.86); backdrop-filter: blur(6px); padding-top: 16px; }
+  .work .title { font-family: var(--serif); font-weight: 600; font-size: 26px; line-height: 1; letter-spacing: -0.005em; }
+  .work .kind { display: block; font-family: var(--sans); font-weight: 400; font-size: 14px; margin-top: 6px; opacity: .85; }
+  .work .tag {
+    position: absolute; top: 14px; left: 14px; z-index: 1; padding: 5px 11px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 500; color: var(--wine); background: rgba(255,252,251,.9); backdrop-filter: blur(6px);
+  }
+  .work .open {
+    flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255,255,255,.18); backdrop-filter: blur(8px); transition: background .2s ease, color .2s ease;
+  }
+  .work:hover .open, .work:focus-visible .open { background: var(--wine); color: #fff; }
+
+
+  /* ---------- Footer band ---------- */
+  .closing {
+    position: relative; isolation: isolate; overflow: hidden; margin-top: var(--gap); border-radius: 18px;
+    background: var(--wine); color: #fbeeee; padding: 72px 40px 30px; min-height: 380px; display: flex; flex-direction: column;
+  }
+  .closing-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .closing::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(108,26,29,.55), rgba(79,18,21,.92)); }
+  .closing h2 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(40px, 5vw, 72px); line-height: .98; letter-spacing: -0.015em; max-width: 14ch; color: #fff; }
+  .closing p { margin: 16px 0 26px; max-width: 46ch; color: #ecd6d4; }
+  .closing .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .closing .btn:not(.ghost) { background: #fff; color: var(--wine); border-color: #fff; }
+  .closing .btn:not(.ghost):hover { background: #f6e6e4; }
+  .closing .base { margin-top: auto; padding-top: 48px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; color: #d9bcb9; }
+
+  /* ---------- Project viewer ---------- */
+  dialog.viewer { width: min(1120px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; border: 0; border-radius: 22px; background: var(--card); color: var(--ink); overflow: hidden; }
+  dialog.viewer::backdrop { background: rgba(43,29,28,.7); backdrop-filter: blur(6px); }
+  dialog.viewer[open] { animation: rise .34s cubic-bezier(.2,.8,.2,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.985); } }
+  @media (prefers-reduced-motion: reduce) { dialog.viewer[open] { animation: none; } .work > video, .work > img, .shot > img, .sheets img { transition: none !important; } .work:hover .shot.layers > img { transform: none; } .work:hover .shot.page > img { object-position: 50% 0; } }
+  .viewer-body { display: grid; grid-template-columns: 1.45fr 1fr; height: min(760px, calc(100vh - 24px)); }
+  .viewer-media { position: relative; background: #1f1414; min-height: 0; overflow: hidden; }
+  .viewer-media video, .viewer-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .viewer-media.light { background: #e9eef4; }
+  .viewer-media.page { overflow-y: auto; background: #fff; overscroll-behavior: contain; }
+  .viewer-media.page img { position: static; height: auto; }
+  .viewer-media.sheet img { padding: 7%; object-fit: contain; filter: drop-shadow(0 18px 28px rgba(70,30,30,.25)); }
+  .scroll-hint { position: sticky; bottom: 16px; margin: -54px auto 16px; width: max-content; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(43,29,28,.82); color: #fff; font-size: 13.5px; transition: opacity .3s ease; pointer-events: none; }
+  .viewer-media.scrolled .scroll-hint { opacity: 0; }
+  .viewer-text { padding: 32px 28px 26px; overflow-y: auto; display: flex; flex-direction: column; min-height: 0; }
+  .viewer-text h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 40px; font-weight: 600; line-height: 1; color: var(--wine); padding-right: 44px; }
+  .viewer-text .kind { color: var(--muted); margin: 6px 0 20px; }
+  .viewer-text .desc p { margin: 0 0 14px; }
+  .facts { margin: 6px 0 22px; display: grid; gap: 0; }
+  .facts div { display: grid; grid-template-columns: 100px 1fr; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; }
+  .thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 20px; }
+  .thumbs button { width: 54px; height: 72px; padding: 0; border-radius: 8px; overflow: hidden; border: 2px solid transparent; cursor: pointer; background: #eadfdb; }
+  .thumbs button.wide { width: 96px; height: 64px; }
+  .thumbs button[aria-pressed="true"] { border-color: var(--wine); }
+  .thumbs img { width: 100%; height: 100%; object-fit: cover; }
+  .viewer-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); cursor: pointer; background: var(--card); color: var(--ink); display: grid; place-items: center; z-index: 2; }
+  .viewer-text .btn { margin-top: auto; align-self: flex-start; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .panel { position: relative; top: 0; height: auto; }
+    .intro { margin-top: 0; }
+    .viewer-body { grid-template-columns: 1fr; height: auto; max-height: calc(100vh - 24px); overflow-y: auto; }
+    .viewer-media { height: 58vh; }
+    .viewer-text { overflow: visible; }
+  }
+  @media (max-width: 620px) {
+    :root { --gap: 8px; }
+    .panel-inner { padding: 24px 22px 22px; }
+    .brand img { max-width: 210px; }
+    .brand span { margin-left: calc(210px * .53); }
+    .work.wide { aspect-ratio: 4 / 3; }
+    .framed { grid-column: span 2; }
+    .cap .title { font-size: 22px; }
+    .grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+    .work .title { font-size: 22px; } .work .kind { font-size: 13px; } .work .open { display: none; }
+    .work .meta { padding: 40px 14px 12px; }
+    .work .tag { top: 10px; left: 10px; font-size: 11.5px; padding: 4px 9px; }
+    .closing { padding: 52px 24px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="panel" aria-label="About Rasai Design">
+    <div class="panel-inner">
+      <a class="brand" href="#work" aria-label="Faezeh Rasai, back to work">
+        <img src="assets/fr-logo.svg" alt="fR, Faezeh Rasai" width="168" height="80">
+        <span aria-hidden="true">Faezeh Rasai</span>
+      </a>
+
+      <nav class="nav" aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="intro">
+        <p class="status"><i aria-hidden="true"></i>Open to new projects</p>
+        <h1 class="pitch">Design for brands in the UAE, from screen to print.</h1>
+        <p class="lede">Rasai Design is a design team in Dubai. We design the website, the Instagram content and the printed pieces, so your brand looks like itself everywhere.</p>
+        <p class="langs">Working in English and <span lang="ar">العربية</span></p>
+        <div class="cta"><a class="btn" href="https://wa.me/971581545973?text=Hi%20Rasai%20Design%2C%20I%20saw%20your%20work." target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a><a class="btn quiet" href="mailto:info@rasaidesign.com?subject=Hello%20Faezeh">Email</a></div>
+
+        <dl class="contact">
+          <div><dt>Based in</dt><dd>Dubai, UAE</dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:info@rasaidesign.com">info@rasaidesign.com</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <section id="work" aria-labelledby="work-h">
+      <h2 id="work-h" class="visually-hidden">Selected work</h2>
+      <div id="grid"></div>
+    </section>
+
+
+    <footer id="contact" class="closing" aria-labelledby="contact-h">
+      <!-- Higgsfield footer film: save it as assets/footer.mp4 and uncomment.
+      <video class="closing-video" src="assets/footer.mp4" autoplay muted loop playsinline aria-hidden="true"></video> -->
+      <h2 id="contact-h">Have something to launch?</h2>
+      <p>Send a message on WhatsApp or by email, in English or Arabic.</p>
+      <div class="actions">
+        <a class="btn light" href="https://wa.me/971581545973?text=Hi%20Rasai%20Design%2C%20I%20saw%20your%20work." target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+        <a class="btn ghost" href="mailto:info@rasaidesign.com?subject=Project%20enquiry">Email us</a>
+              </div>
+      <div class="base"><span>© 2026 Rasai Design</span><span>Dubai, UAE</span></div>
+    </footer>
+  </main>
+</div>
+
+<dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+  <button class="viewer-close" type="button" aria-label="Close" data-close>
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <div class="viewer-body">
+    <div class="viewer-media" id="viewer-media"></div>
+    <div class="viewer-text">
+      <h3 id="viewer-title"></h3>
+      <p class="kind" id="viewer-kind"></p>
+      <div class="desc" id="viewer-desc"></div>
+      <div class="thumbs" id="viewer-thumbs" role="group" aria-label="More from this project"></div>
+      <dl class="facts" id="viewer-facts"></dl>
+      <a class="btn" id="viewer-link" target="_blank" rel="noopener"></a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* ---------- Projects: edit this list to change the grid ----------
+   cover: what plays on the card. media: what the viewer shows (first item opens first). */
+const W = 'assets/work/';
+const projects = [
+  {
+    id: 'sazehkav', cat: 'websites', size: 'framed', title: 'SazehKav', kind: 'Website and brand for a construction contractor',
+    cover: { page: W + 'pages/sazehkav.jpg' },
+    media: [{ page: W + 'pages/sazehkav.jpg', thumb: W + 'pages/sazehkav-thumb.jpg' }],
+    desc: ['A new website and visual identity for SazehKav, a Grade 1 building contractor working since 1984. The site opens on the frame of a tower and draws each floor as you scroll, the way the company builds it.',
+           'It runs in English and Arabic, with right-to-left layouts built in from the start.'],
+    facts: [['Role', 'Brand, web design, front-end build'], ['Languages', 'English, Arabic'], ['Built with', 'Astro']],
+  },
+  {
+    id: 'khalesic', cat: 'websites', size: 'framed', title: 'Sana Khalesi', kind: 'Website for an author and poet',
+    cover: { page: W + 'pages/khalesic.jpg' },
+    media: [{ page: W + 'pages/khalesic.jpg', thumb: W + 'pages/khalesic-thumb.jpg' }],
+    desc: ['A personal website for Sana Khalesi, an author and poet. The home page stacks her signature hat in shades of grey, and each brim is a door: About me, Poetry, Business and Book me.',
+           'Opening Poetry turns the page dark, with her collections listed like the contents of a book.'],
+    facts: [['Role', 'Web design'], ['Pages', 'About, poetry, business, booking']],
+    link: { href: 'https://www.khalesic.com/', label: 'Visit khalesic.com' },
+  },
+  {
+    id: 'pinkworld', cat: 'websites', size: 'framed', title: 'Pinkworld', kind: 'Brand, mascot and website for a creative studio',
+    cover: { page: W + 'pages/pinkworld.jpg' },
+    media: [{ page: W + 'pages/pinkworld.jpg', thumb: W + 'pages/pinkworld-thumb.jpg' }],
+    desc: ['Pinkworld is a small studio for social content, AI and live-action video, websites and apps. We designed its identity around a knitted lavender character who carries a heart, and its soft, cloud-pink website.',
+           'The mascot appears across every post, so the brand is recognisable before anyone reads the name.'],
+    facts: [['Role', 'Brand identity, character design, web design'], ['Built with', 'Next.js']],
+  },
+  {
+    id: 'aten', cat: 'websites', size: 'framed', title: 'Aten Homeware', kind: 'Online shop for Egyptian cotton',
+    cover: { page: W + 'pages/aten.jpg' },
+    media: [{ page: W + 'pages/aten.jpg', thumb: W + 'pages/aten-thumb.jpg' }],
+    desc: ['An online shop for Aten Homeware, which makes towels, bed linen and bathrobes from Egyptian cotton. The home page opens on calm, sunlit photography and lets people shop by collection or by room.',
+           'Best sellers, customer stories and the brand\'s promise sit in between, in a palette of sage green, sand and soft gold.'],
+    facts: [['Role', 'Web design'], ['Pages', 'Home, collections, rooms, best sellers']],
+  },
+  {
+    id: 'faris', cat: 'websites', size: 'framed wide', title: 'Faris', kind: 'AI social support app for the UAE',
+    cover: { img: W + 'faris.jpg', flat: true },
+    media: [
+      { img: W + 'faris.jpg', bg: '#e6d4b6' },
+      { img: W + 'faris/f-start.jpg', light: true, phone: true },
+      { img: W + 'faris/f-meet.jpg', light: true, phone: true },
+      { img: W + 'faris/f-help.jpg', light: true, phone: true },
+      { img: W + 'faris/f-chat.jpg', light: true, phone: true },
+      { img: W + 'faris/f-status.jpg', light: true, phone: true },
+      { img: W + 'faris/f-desktop-signin.jpg', light: true },
+      { img: W + 'faris/f-desktop-support.jpg', light: true },
+    ],
+    desc: ['Faris is an AI assistant that helps families in the UAE find and apply for social support: care for the elderly, help with children and financial aid for students.',
+           'People sign in with UAE PASS, tell Faris what they need, and follow their application from documents to approval, on mobile and on the web.'],
+    facts: [['Role', 'Product design, UX and UI'], ['Platforms', 'Mobile and web'], ['Languages', 'English, Arabic']],
+  },
+  {
+    id: 'grova', cat: 'instagram', tag: 'AI', size: 'tall', title: 'GROVA', kind: 'AI video for Dubai real estate marketing',
+    cover: { video: W + 'grova.mp4', poster: W + 'grova.jpg' },
+    media: [{ video: W + 'grova.mp4', poster: W + 'grova.jpg' }],
+    desc: ['A campaign for GROVA, a performance marketing agency for Dubai real estate, made with Higgsfield. The video moves from the architect\'s desk to the skyline, with a presenter speaking to buyers in Arabic.'],
+    facts: [['Role', 'Concept, AI generation, edit'], ['Format', 'Vertical, for Instagram and TikTok'], ['Made with', 'Higgsfield']],
+  },
+  {
+    id: 'hichi', cat: 'instagram', tag: 'Illustration', size: 'tall', title: 'Hichi diaries', kind: 'Illustrated diary reels',
+    cover: { video: W + 'hichi-autumn.mp4', poster: W + 'hichi-autumn.jpg' },
+    media: [
+      { video: W + 'hichi-autumn.mp4', poster: W + 'hichi-autumn.jpg' },
+      { video: W + 'hichi-sunset.mp4', poster: W + 'hichi-sunset.jpg' },
+      { video: W + 'hichi-night.mp4', poster: W + 'hichi-night.jpg' },
+    ],
+    desc: ['A diary of small, ordinary moments: a walk through autumn leaves with a cat, a sunset by the sea, the city lights from a bench under Milad Tower.',
+           'The same character and the same warm, storybook style carry through the series, made with AI image and video tools.'],
+    facts: [['Role', 'Story, art direction, animation'], ['Format', 'Vertical reels']],
+  },
+  {
+    id: 'museum', cat: 'instagram', tag: 'Realistic', size: 'tall', coverPos: 'top', title: 'NHM', kind: 'Natural History Museum reel',
+    cover: { video: W + 'museum.mp4', poster: W + 'museum.jpg' },
+    media: [{ video: W + 'museum.mp4', poster: W + 'museum.jpg' }],
+    desc: ['A short reel from the Natural History Museum Abu Dhabi, from the starlit entrance and the glowing globe to the dinosaur and whale skeletons in the main halls.',
+           'Filmed on location and cut to a steady walking pace, so the viewer moves through the museum the way a visitor does.'],
+    facts: [['Role', 'Filming, edit, titles'], ['Format', 'Vertical, 19 seconds'], ['Shot on', 'iPhone']],
+  },
+  {
+    id: 'rahal', cat: 'motion', size: 'wide', title: 'Rahal', kind: 'Launch motion for a travel booking app',
+    cover: { video: W + 'rahal.mp4', poster: W + 'rahal.jpg' },
+    media: [{ video: W + 'rahal.mp4', poster: W + 'rahal.jpg' }],
+    desc: ['A launch video for Rahal, the travel agency inside Iraq\'s SuperQi super app. The motion walks through finding a hotel and booking a flight, with the interface shown in Arabic and English.'],
+    facts: [['Role', 'Motion design, edit'], ['Format', 'Product launch video']],
+  },
+  {
+    id: 'brochure', cat: 'print', size: 'framed print', title: 'Medical tourism', kind: 'Tri-fold brochure',
+    cover: { sheets: [W + 'print/brochure-inside.jpg', W + 'print/brochure-outside.jpg'] },
+    media: [{ img: W + 'print/brochure-outside.jpg', sheet: true }, { img: W + 'print/brochure-inside.jpg', sheet: true }],
+    desc: ['A tri-fold brochure for an agency that brings international patients to partner hospitals abroad. It explains the services, from the first free consultation to follow-up after treatment, in a calm palette of clinic blues.'],
+    facts: [['Role', 'Layout and print design'], ['Format', 'A4 tri-fold, both sides']],
+  },
+  {
+    id: 'ezcard', cat: 'print', size: 'framed print', title: 'EZ Card', kind: 'Debit card design',
+    cover: { layers: W + 'print/ezcard-layer-bg.jpg', cards: [W + 'print/ezcard-layer-back.png', W + 'print/ezcard-layer-front.png'] },
+    media: [{ img: W + 'print/ezcard-mockup.jpg', bg: '#f2ece9' }, { img: W + 'print/ezcard-front.png', sheet: true }, { img: W + 'print/ezcard-back.png', sheet: true }],
+    desc: ['A debit card for EZ Pay, powered by Middle East Bank. The front keeps to the essentials, the EZ PAY mark, the card name and the bank, on a violet-to-pink gradient.',
+           'The back carries the card details in the same condensed type, so both sides read as one piece.'],
+    facts: [['Role', 'Card design'], ['Format', 'Front and back']],
+  },
+  {
+    id: 'cardpack', cat: 'print', size: 'framed print wide', title: 'Card welcome pack', kind: 'Packaging for the EZ Card',
+    cover: { img: W + 'print/welcome-pack.jpg', flat: true },
+    media: [{ img: W + 'print/welcome-open.jpg', bg: '#c3c2c0' }, { img: W + 'print/welcome-closed.jpg', bg: '#c3c2c0' }],
+    desc: ['A fold-out welcome pack for the EZ Card. The cover carries only the name. Inside, a die-cut slot holds the card next to a short welcome, the bank\'s logo and the app download links.'],
+    facts: [['Role', 'Packaging design'], ['Format', 'Folded card holder']],
+  },
+];
+
+const arrow = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const grid = document.getElementById('grid');
+
+const categories = [
+  { id: 'websites', title: 'Websites and apps', note: 'Brand sites, personal sites and product design' },
+  { id: 'instagram', title: 'Instagram', note: 'AI, real and illustrated reels', cols: 3 },
+  { id: 'motion', title: 'Motion', note: 'Animated product launches' },
+  { id: 'print', title: 'Print', note: 'Brochures, cards and packaging' },
+];
+
+const card = p => {
+  const c = p.cover;
+  const label = `aria-label="Open ${p.title}, ${p.kind}"`;
+  if (p.size.startsWith('framed')) {
+    const shot = c.page ? `<span class="shot page"><img src="${c.page}" alt="" loading="lazy"></span>`
+      : c.layers ? `<span class="shot layers" style="background-image:url('${c.layers}')">${c.cards.map(s => `<img src="${s}" alt="" loading="lazy">`).join('')}</span>`
+      : c.pair ? `<span class="shot pair">${c.pair.map(s => `<img src="${s}" alt="" loading="lazy">`).join('')}</span>`
+      : c.sheets ? `<span class="shot sheets">${c.sheets.map(s => `<img src="${s}" alt="" loading="lazy">`).join('')}</span>`
+      : `<span class="shot flat"><img src="${c.img}" alt="" loading="lazy"></span>`;
+    return `<button class="work ${p.size}" type="button" data-id="${p.id}" ${label}>
+    ${shot}
+    <span class="cap"><span class="title">${p.title}<span class="kind">${p.kind}</span></span><span class="open">${arrow}</span></span>
+  </button>`;
+  }
+  const pos = p.coverPos ? ` style="object-position:50% ${p.coverPos}"` : '';
+  const media = c.video
+    ? `<video muted loop playsinline preload="none" poster="${c.poster}" data-src="${c.video}"${pos}></video>`
+    : `<img src="${c.img}" alt="" loading="lazy">`;
+  return `<button class="work ${p.size}" type="button" data-id="${p.id}" ${label}>
+    ${media}
+    ${p.tag ? `<span class="tag">${p.tag}</span>` : ''}
+    <span class="meta"><span class="title">${p.title}<span class="kind">${p.kind}</span></span><span class="open">${arrow}</span></span>
+  </button>`;
+};
+
+grid.innerHTML = categories.map(c => `
+  <section class="cat" id="${c.id}" aria-labelledby="${c.id}-h">
+    <header class="cat-head"><h2 id="${c.id}-h">${c.title}</h2><p>${c.note}</p></header>
+    <div class="grid${c.cols === 3 ? ' cols-3' : ''}">${projects.filter(p => p.cat === c.id).map(card).join('')}</div>
+  </section>`).join('');
+
+/* Play only the covers that are on screen. */
+const io = new IntersectionObserver(entries => {
+  for (const e of entries) {
+    const v = e.target.querySelector('video'); if (!v) continue;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; if (!reduceMotion) v.play().catch(() => {}); }
+    else v.pause();
+  }
+}, { threshold: 0.25 });
+grid.querySelectorAll('.work').forEach(el => io.observe(el));
+
+/* ---------- Project viewer ---------- */
+const viewer = document.getElementById('viewer');
+const stage = document.getElementById('viewer-media');
+const thumbs = document.getElementById('viewer-thumbs');
+let current;
+
+function show(item) {
+  stage.className = 'viewer-media' + (item.light ? ' light' : '') + (item.page ? ' page' : '') + (item.sheet ? ' sheet' : '');
+  stage.style.background = item.bg || (item.sheet ? '#f1e8e5' : '');
+  stage.scrollTop = 0;
+  stage.innerHTML = item.video
+    ? `<video src="${item.video}" poster="${item.poster}" muted loop playsinline controls ${reduceMotion ? '' : 'autoplay'}></video>`
+    : item.page
+      ? `<img src="${item.page}" alt="${current.title}, full home page"><span class="scroll-hint">Scroll to see the whole page <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2.5 6.5L6 10l3.5-3.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>`
+      : `<img src="${item.img}" alt="${current.title}, page from the project">`;
+  thumbs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i == current.media.indexOf(item)));
+}
+
+grid.addEventListener('click', e => {
+  const card = e.target.closest('.work'); if (!card) return;
+  current = projects.find(x => x.id === card.dataset.id);
+  document.getElementById('viewer-title').textContent = current.title;
+  document.getElementById('viewer-kind').textContent = current.kind;
+  document.getElementById('viewer-desc').innerHTML = current.desc.map(t => `<p>${t}</p>`).join('');
+  document.getElementById('viewer-facts').innerHTML = current.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  thumbs.innerHTML = current.media.length > 1 ? current.media.map((m, i) =>
+    `<button type="button" class="${m.phone || (current.size === 'tall' && !m.light && !m.bg) ? '' : 'wide'}" data-i="${i}" aria-label="Show item ${i + 1} of ${current.media.length}"><img src="${m.thumb || m.poster || m.img}" alt=""></button>`).join('') : '';
+  thumbs.hidden = current.media.length < 2;
+  const link = document.getElementById('viewer-link');
+  if (current.link) { link.href = current.link.href; link.textContent = current.link.label; link.hidden = false; } else link.hidden = true;
+  show(current.media[0]);
+  viewer.showModal();
+});
+stage.addEventListener('scroll', () => stage.classList.toggle('scrolled', stage.scrollTop > 40));
+thumbs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(current.media[+b.dataset.i]); });
+viewer.addEventListener('click', e => { if (e.target === viewer || e.target.closest('[data-close]')) viewer.close(); });
+viewer.addEventListener('close', () => { stage.innerHTML = ''; });
+
+/* ---------- Highlight the section in view ---------- */
+const navLinks = [...document.querySelectorAll('.nav a')];
+const so = new IntersectionObserver(entries => {
+  for (const e of entries) if (e.isIntersecting) navLinks.forEach(a => a.setAttribute('aria-current', a.hash === '#' + e.target.id));
+}, { rootMargin: '-45% 0px -50% 0px' });
+['work', 'contact'].forEach(id => so.observe(document.getElementById(id)));
+</script>
+</body>
+</html>
